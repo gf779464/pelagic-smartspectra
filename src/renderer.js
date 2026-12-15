@@ -47,7 +47,9 @@ const els = {
   btnStopSession: $('btn-stop-session'),
 
   badgeFeedType: $('badge-feed-type'),
+  btnToggleBlur: $('btn-toggle-blur'),
   cameraPreview: $('camera-preview'),
+  cameraPrivacyVeil: $('camera-privacy-veil'),
   cameraPlaceholder: $('camera-placeholder'),
   validationHint: $('validation-hint'),
   packetsCounter: $('packets-counter'),
@@ -500,6 +502,14 @@ els.btnMute.addEventListener('click', () => {
   audio.init();
   audio.setMuted(!audio.muted);
   els.btnMute.textContent = audio.muted ? '🔇 Muted' : '🔊 Sound';
+});
+
+let selfViewHidden = false;
+els.btnToggleBlur.addEventListener('click', () => {
+  selfViewHidden = !selfViewHidden;
+  els.cameraPreview.classList.toggle('blurred', selfViewHidden);
+  els.cameraPrivacyVeil.hidden = !selfViewHidden;
+  els.btnToggleBlur.textContent = selfViewHidden ? '👁 Show Feed' : '🙈 Hide Face';
 });
 
 // Clean teardown when Electron window closes

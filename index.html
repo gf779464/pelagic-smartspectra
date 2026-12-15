@@ -155,10 +155,17 @@
       <div class="panel">
         <div class="panel-header">
           <span>OPTICAL SENSOR FEED</span>
-          <span class="badge-live" id="badge-feed-type">SIMULATED</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn-tiny" id="btn-toggle-blur" type="button" title="Blur or hide your face preview while SmartSpectra continues local sensing">🙈 Hide Face</button>
+            <span class="badge-live" id="badge-feed-type">SIMULATED</span>
+          </div>
         </div>
         <div class="camera-box">
           <video id="camera-preview" autoplay playsinline muted></video>
+          <div class="camera-privacy-veil" id="camera-privacy-veil" hidden>
+            <span>🔒 Self-View Hidden (Privacy Shield)</span>
+            <small>SmartSpectra local sensing active · Face hidden from screen</small>
+          </div>
           <div class="camera-placeholder" id="camera-placeholder">
             <span>Simulation Mode Active</span>
             <small>No webcam accessed · Synthetic SmartSpectra protobuf stream</small>
