@@ -6,6 +6,12 @@
 
 Built for the **[Presage SmartSpectra SDK Challenge: Round Two](https://dev.to/challenges/presage-2026-12-09)** (`Best Game or Interactive Experience` + `Best Accessibility or Wellbeing Use`).
 
+### Demo
+
+![PELAGIC Live Demo Highlights](./assets/pelagic-demo-preview.gif)
+
+**[▶ Watch / Download Full 1080p Narrated Demo Video (MP4 — Release v1.0.0)](https://github.com/gf779464/pelagic-smartspectra/releases/download/v1.0.0/pelagic-demo-final.mp4)**
+
 ---
 
 ## Non-Medical Disclaimer
