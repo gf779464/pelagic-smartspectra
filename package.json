@@ -1,0 +1,24 @@
+{
+  "name": "pelagic-smartspectra",
+  "version": "1.0.0",
+  "private": false,
+  "description": "PELAGIC — A hands-free deep-sea bathyscaphe game piloted by live breathing, pulse, HRV, blinks, talking, and smiles via Presage SmartSpectra SDK.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "start": "npm run build && node scripts/launch-electron.mjs .",
+    "start:diag": "SMARTSPECTRA_DIAGNOSTICS=1 npm run build && SMARTSPECTRA_DIAGNOSTICS=1 node scripts/launch-electron.mjs .",
+    "sim": "npm run build && node scripts/serve-sim.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify:sdk": "node scripts/verify-sdk-load.mjs",
+    "verify:headless": "node scripts/verify-headless.mjs"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

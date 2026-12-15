@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; media-src blob:; img-src 'self' data: blob:;" />
+  <title>PELAGIC — Hands-Free Abyssal Dive (Presage SmartSpectra)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION & STATUS BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" id="brand-dot"></span>
+      <div>
+        <h1>PELAGIC</h1>
+        <p class="subtitle">Hands-Free Abyssal Bathyscaphe · Presage SmartSpectra SDK</p>
+      </div>
+    </div>
+
+    <div class="topbar-pills">
+      <span class="pill pill-mode" id="pill-mode">SIMULATION READY</span>
+      <span class="pill pill-sdk" id="pill-sdk">SDK: Idle</span>
+      <span class="pill pill-privacy" title="Camera frames remain on-device; SDK telemetry defaults OFF">
+        On-Device Video · Telemetry OFF
+      </span>
+      <button class="btn-icon" id="btn-mute" type="button" title="Toggle hydrophone audio">🔊 Sound</button>
+      <button class="btn-icon" id="btn-privacy-open" type="button">🛡 Consent &amp; Data</button>
+    </div>
+  </header>
+
+  <!-- NON-MEDICAL BANNER -->
+  <div class="notice-strip" role="note">
+    <strong>Interactive Entertainment &amp; Wellbeing Only:</strong>
+    PELAGIC uses contactless camera sensing via Presage SmartSpectra for hands-free gameplay and calm pacing.
+    It is <strong>not a medical device</strong> and makes no diagnostic, clinical, or treatment claims.
+  </div>
+
+  <!-- ERROR BANNER -->
+  <div class="error-banner" id="error-banner" hidden role="alert">
+    <strong id="error-code">ERROR</strong>
+    <span id="error-message"></span>
+    <button type="button" id="btn-error-dismiss" class="btn-tiny">Dismiss</button>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: LIVE ABYSSAL VIEWPORT -->
+    <section class="stage-column">
+      <div class="canvas-frame">
+        <canvas id="pelagic-canvas" width="1024" height="580" aria-label="Pelagic deep-sea bathyscaphe viewport"></canvas>
+
+        <!-- START / CONSENT OVERLAY -->
+        <div class="overlay" id="overlay-consent">
+          <div class="modal-card">
+            <div class="modal-badge">PRESAGE SMARTSPECTRA SDK · ROUND TWO</div>
+            <h2>Pilot a Deep-Sea Bathyscaphe With Your Breath, Heartbeat &amp; Blink</h2>
+            <p class="modal-lead">
+              No controller required. Your live breathing controls buoyancy, a calm pulse engages
+              <strong>Silent Running</strong> past acoustic predators, a blink fires <strong>Echo-Sonar</strong>,
+              speaking engages <strong>Comms Hover Autopilot</strong>, and a warm smile (or double-blink) scans bioluminescent life.
+            </p>
+
+            <div class="signal-legend">
+              <div class="legend-item"><span>🫁 Breath Trace</span><small>Inhale rises · Exhale dives</small></div>
+              <div class="legend-item"><span>💓 Pulse &amp; HRV</span><small>Calm pulse = Silent Running</small></div>
+              <div class="legend-item"><span>👁 Blink</span><small>Fires Cyan Echo-Sonar</small></div>
+              <div class="legend-item"><span>🗣 Talking</span><small>Auto-pauses hazards</small></div>
+              <div class="legend-item"><span>😊 Smile / 2× Blink</span><small>Scans deep-sea species</small></div>
+            </div>
+
+            <div class="mode-selector">
+              <label class="radio-card">
+                <input type="radio" name="game-mode" value="expedition" checked />
+                <span><strong>Expedition Dive</strong><small>3 zones · Acoustic stealth · 6 species</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="game-mode" value="zen" />
+                <span><strong>Zen Drift (Wellbeing / Zero-Fail)</strong><small>Calm endless abyss · No hull damage</small></span>
+              </label>
+            </div>
+
+            <!-- CONSENT & DATA HANDLING BOX -->
+            <div class="consent-box">
+              <h3>Explicit Camera Consent &amp; Data Handling</h3>
+              <ul>
+                <li><strong>Local Video Processing:</strong> Camera frames are processed on-device by the SmartSpectra C ABI runtime; raw video is never recorded, saved, or uploaded.</li>
+                <li><strong>Zero Cloud Storage:</strong> Breathing, pulse, HRV, and dive logs live only in volatile RAM and are wiped on Reset or window close.</li>
+                <li><strong>SDK Authentication:</strong> Live camera mode authenticates your API key with Presage servers over TLS (required by SmartSpectra SDK).</li>
+                <li><strong>Telemetry Disabled by Default:</strong> <code>enableTelemetry: false</code> is enforced unless you explicitly opt in below.</li>
+              </ul>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-consent" />
+                <span>I consent to on-device webcam sensing for interactive gameplay and understand this app is <strong>not</strong> a medical or diagnostic tool.</span>
+              </label>
+
+              <label class="checkbox-row secondary">
+                <input type="checkbox" id="chk-telemetry" />
+                <span>Optional: Allow Presage SmartSpectra diagnostic SDK telemetry (OFF by default).</span>
+              </label>
+
+              <div class="api-key-row">
+                <label for="input-api-key">Presage SmartSpectra API Key <small>(for Live Camera Mode in Electron)</small></label>
+                <input type="password" id="input-api-key" placeholder="Paste API key from physiology.presagetech.com (kept in RAM only)" autocomplete="off" />
+                <div class="native-hint" id="native-runtime-hint">Checking native SDK runtime...</div>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn-primary" id="btn-launch-live" type="button">
+                🎥 Start Live SmartSpectra Dive
+              </button>
+              <button class="btn-secondary" id="btn-launch-sim" type="button">
+                🧪 Launch Simulation Mode (No API Key Needed)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIVE COMPLETE / KEEPSAKE OVERLAY -->
+        <div class="overlay" id="overlay-complete" hidden>
+          <div class="modal-card compact">
+            <div class="modal-badge">EXPEDITION COMPLETE · HADAL SANCTUARY REACHED</div>
+            <h2>Your Abyssal Dive Log</h2>
+            <div class="summary-grid" id="summary-grid"></div>
+            <div class="keepsake-preview" id="keepsake-preview"></div>
+            <div class="modal-actions">
+              <button class="btn-primary" id="btn-download-svg" type="button">⬇ Download Breathing-Etched Keepsake (SVG)</button>
+              <button class="btn-secondary" id="btn-dive-again" type="button">↻ New Dive</button>
+              <button class="btn-danger" id="btn-purge-session" type="button">🗑 Purge Session Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CONTROLS & ACCESSIBILITY BAR -->
+      <div class="control-bar">
+        <div class="control-group">
+          <button class="btn-sm btn-accent" id="btn-skip-cal" type="button" hidden>Skip Calibration → Dive Now</button>
+          <button class="btn-sm" id="btn-ping-manual" type="button" title="Keyboard Spacebar">📡 Echo-Sonar (Space)</button>
+          <button class="btn-sm" id="btn-export-now" type="button">🖼 Export Keepsake SVG</button>
+          <button class="btn-sm btn-outline" id="btn-stop-session" type="button">⏹ End Dive &amp; Release Camera</button>
+        </div>
+        <div class="accessibility-hint">
+          Hands-Free Active · Keyboard Accessibility Fallback: <kbd>↑</kbd>/<kbd>↓</kbd> Buoyancy · <kbd>Space</kbd> Sonar · <kbd>E</kbd> Scan
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: TELEMETRY, CAMERA PREVIEW & SIMULATOR DRAWER -->
+    <aside class="hud-column">
+      <!-- LIVE CAMERA PREVIEW + VALIDATION HONESTY -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>OPTICAL SENSOR FEED</span>
+          <span class="badge-live" id="badge-feed-type">SIMULATED</span>
+        </div>
+        <div class="camera-box">
+          <video id="camera-preview" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <span>Simulation Mode Active</span>
+            <small>No webcam accessed · Synthetic SmartSpectra protobuf stream</small>
+          </div>
+        </div>
+        <div class="validation-pill" id="validation-hint">Awaiting dive start</div>
+      </div>
+
+      <!-- LIVE PHYSIOLOGICAL READOUTS (WITH HONEST CONFIDENCE BADGES) -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>LIVE SMARTSPECTRA SIGNALS</span>
+          <span class="packets-counter" id="packets-counter">0 pkts</span>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-label">Breathing Rate</div>
+            <div class="metric-val"><span id="val-br">—</span> <small>BR/m</small></div>
+            <div class="metric-meta" id="meta-br">Phase: neutral</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Pulse Rate</div>
+            <div class="metric-val"><span id="val-hr">—</span> <small>BPM</small></div>
+            <div class="metric-meta" id="meta-hr">Baseline: —</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">HRV (RMSSD)</div>
+            <div class="metric-val"><span id="val-hrv">—</span> <small>ms</small></div>
+            <div class="metric-meta" id="meta-hrv">Acoustic Stealth</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Face Signals</div>
+            <div class="metric-val small" id="val-face">NEUTRAL</div>
+            <div class="metric-meta" id="meta-face">Blink: No · Talk: No</div>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-labels">
+            <span>Acoustic Signature</span>
+            <span id="val-acoustic-label">Silent Running</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="meter-acoustic" style="width: 24%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATOR CONSOLE (VISIBLE IN SIMULATION MODE) -->
+      <div class="panel sim-panel" id="sim-panel">
+        <div class="panel-header">
+          <span>SIMULATOR CONTROLS</span>
+          <span class="badge-sim">TEST HARNESS</span>
+        </div>
+        <p class="sim-desc">
+          Drive the exact same <code>SignalEngine</code> pipeline used by live SmartSpectra protobufs:
+        </p>
+
+        <div class="slider-row">
+          <label>Pulse Target: <strong id="sim-hr-out">66</strong> BPM</label>
+          <input type="range" id="sim-hr" min="52" max="115" value="66" />
+        </div>
+
+        <div class="slider-row">
+          <label>Breath Pace: <strong id="sim-br-out">7.5</strong> BR/min</label>
+          <input type="range" id="sim-br" min="4.5" max="20" step="0.5" value="7.5" />
+        </div>
+
+        <div class="sim-buttons">
+          <button type="button" class="btn-sim" id="sim-inhale">⬆ Hold Inhale</button>
+          <button type="button" class="btn-sim" id="sim-exhale">⬇ Hold Exhale</button>
+          <button type="button" class="btn-sim" id="sim-blink">👁 Blink (Sonar)</button>
+          <button type="button" class="btn-sim" id="sim-smile">😊 Toggle Smile</button>
+          <button type="button" class="btn-sim" id="sim-talk">🗣 Toggle Talking</button>
+          <button type="button" class="btn-sim" id="sim-lowlight">🌙 Low-Light Honesty Test</button>
+        </div>
+      </div>
+
+      <!-- ABYSSAL SPECIMEN JOURNAL -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>ABYSSAL FIELD JOURNAL</span>
+          <span id="journal-count">0 / 6</span>
+        </div>
+        <ul class="species-list" id="species-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- PRIVACY / DATA HANDLING INSPECTION MODAL -->
+  <div class="overlay" id="overlay-privacy" hidden>
+    <div class="modal-card compact">
+      <div class="modal-badge">CONSENT &amp; DATA HANDLING AUDIT</div>
+      <h2>Privacy Architecture in PELAGIC</h2>
+      <div class="consent-box">
+        <ul>
+          <li><strong>No Covert Monitoring:</strong> The webcam stays off until you explicitly check the consent box and press <em>Start Live SmartSpectra Dive</em>. Clicking <em>End Dive &amp; Release Camera</em> stops the SDK and releases all MediaStream tracks immediately.</li>
+          <li><strong>On-Device Video Frames:</strong> Raw frames stay in local memory inside the SmartSpectra C ABI runtime. Zero video or audio files are written to disk or transmitted to any third-party server.</li>
+          <li><strong>No Persistent Biometric Database:</strong> Your breathing trace, pulse baseline, and dive log live strictly in volatile RAM and vanish when you click <em>Purge Session Data</em> or close the app.</li>
+          <li><strong>SDK Telemetry Off by Default:</strong> <code>enableTelemetry: false</code> is passed to <code>SmartSpectraSDK</code> unless you explicitly opt in.</li>
+          <li><strong>No External AI Services:</strong> PELAGIC uses zero external LLMs or analytics trackers.</li>
+          <li><strong>Non-Medical Scope:</strong> All numbers are relative interactive game telemetry, never clinical or diagnostic measurements.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" id="btn-privacy-purge" type="button">🗑 Wipe Volatile Session Data</button>
+        <button class="btn-primary" id="btn-privacy-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./dist/renderer.bundle.js"></script>
+</body>
+</html>

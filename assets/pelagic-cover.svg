@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <defs>
+    <linearGradient id="oceanBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#071f3e" />
+      <stop offset="48%" stop-color="#041125" />
+      <stop offset="100%" stop-color="#01050e" />
+    </linearGradient>
+    <radialGradient id="sonarGlow" cx="38%" cy="54%" r="54%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="domeGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </radialGradient>
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rayGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#5ef2ff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#5ef2ff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="breathLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="35%" stop-color="#2dd4bf" stop-opacity="0.95" />
+      <stop offset="75%" stop-color="#67e8f9" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="pulseLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.1" />
+      <stop offset="40%" stop-color="#fb7185" stop-opacity="0.88" />
+      <stop offset="80%" stop-color="#fda4af" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.1" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Abyss Background -->
+  <rect width="1000" height="420" fill="url(#oceanBg)" />
+  <rect width="1000" height="420" fill="url(#sonarGlow)" />
+
+  <!-- Subtle Caustic God-Rays -->
+  <polygon points="110,0 190,0 320,340 180,340" fill="url(#rayGrad)" />
+  <polygon points="430,0 520,0 680,360 510,360" fill="url(#rayGrad)" opacity="0.7" />
+  <polygon points="760,0 840,0 960,330 820,330" fill="url(#rayGrad)" opacity="0.55" />
+
+  <!-- Distant Abyssal Volcanic Ridge -->
+  <path d="M0,420 L0,305 Q120,255 240,295 T510,285 T770,260 T1000,295 L1000,420 Z" fill="#07192f" opacity="0.75" />
+
+  <!-- Top & Bottom Cavern Silhouettes with Cyan Sonar Rim -->
+  <path d="M0,0 L1000,0 L1000,48 Q860,72 720,42 T430,56 T180,36 L0,52 Z" fill="#020915" />
+  <path d="M0,52 Q180,36 430,56 T720,42 T1000,48" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.8" />
+
+  <path d="M0,420 L0,368 Q170,345 340,378 T670,358 T1000,374 L1000,420 Z" fill="#020812" />
+  <path d="M0,368 Q170,345 340,378 T670,358 T1000,374" fill="none" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.8" />
+
+  <!-- Expanding Cyan Echo-Sonar Rings -->
+  <g transform="translate(385, 224)" fill="none">
+    <circle r="76" stroke="#2dd4bf" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="5 5" />
+    <circle r="138" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.2" filter="url(#glow)" />
+    <circle r="218" stroke="#67e8f9" stroke-opacity="0.34" stroke-width="1.8" />
+    <circle r="310" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.4" />
+    <circle r="415" stroke="#2dd4bf" stroke-opacity="0.09" stroke-width="1.1" />
+  </g>
+
+  <!-- Bioluminescent Plankton Particles -->
+  <g fill="#67e8f9">
+    <circle cx="88" cy="145" r="2" opacity="0.55" />
+    <circle cx="164" cy="278" r="2.5" opacity="0.65" />
+    <circle cx="242" cy="182" r="1.8" opacity="0.45" />
+    <circle cx="496" cy="134" r="2.2" opacity="0.7" />
+    <circle cx="578" cy="296" r="2.6" opacity="0.6" />
+    <circle cx="640" cy="112" r="2" opacity="0.5" />
+    <circle cx="745" cy="288" r="2.4" opacity="0.75" />
+    <circle cx="880" cy="118" r="2.2" opacity="0.55" />
+    <circle cx="932" cy="264" r="1.8" opacity="0.6" />
+    <circle cx="812" cy="316" r="2" opacity="0.5" />
+  </g>
+
+  <!-- Bioluminescent Ghost Comb Jelly (Upper-Right) -->
+  <g transform="translate(708, 134)" filter="url(#glow)">
+    <circle r="54" fill="#c084fc" opacity="0.14" filter="url(#softGlow)" />
+    <path d="M-26,6 A26,26 0 0,1 26,6 Z" fill="#c084fc" fill-opacity="0.72" stroke="#67e8f9" stroke-width="2.2" />
+    <path d="M-16,6 Q-22,28 -12,48" fill="none" stroke="#67e8f9" stroke-width="2" />
+    <path d="M-6,6 Q-10,30 -4,54" fill="none" stroke="#e879f9" stroke-width="2" />
+    <path d="M6,6 Q10,30 4,54" fill="none" stroke="#67e8f9" stroke-width="2" />
+    <path d="M16,6 Q22,28 12,48" fill="none" stroke="#a5f3fc" stroke-width="2" />
+    <text x="0" y="-34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="ui-monospace, SFMono-Regular, monospace" letter-spacing="1.4" opacity="0.88">GHOST COMB JELLY</text>
+  </g>
+
+  <!-- Bioluminescent Abyssal Sea Angel (Far-Right) -->
+  <g transform="translate(866, 224)" filter="url(#glow)">
+    <circle r="56" fill="#6ee7b7" opacity="0.16" filter="url(#softGlow)" />
+    <ellipse cx="0" cy="0" rx="9" ry="26" fill="#6ee7b7" fill-opacity="0.82" stroke="#fef08a" stroke-width="1.8" />
+    <ellipse cx="-24" cy="-2" rx="20" ry="10" transform="rotate(-18 -24 -2)" fill="#2dd4bf" fill-opacity="0.35" stroke="#a7f3d0" stroke-width="2" />
+    <ellipse cx="24" cy="-2" rx="20" ry="10" transform="rotate(18 24 -2)" fill="#2dd4bf" fill-opacity="0.35" stroke="#a7f3d0" stroke-width="2" />
+    <text x="0" y="-38" text-anchor="middle" fill="#a7f3d0" font-size="11" font-family="ui-monospace, SFMono-Regular, monospace" letter-spacing="1.4" opacity="0.9">ABYSSAL SEA ANGEL</text>
+  </g>
+
+  <!-- Acoustic Angler Sentinel (Distant Stealth Patrol, Lower-Right) -->
+  <g transform="translate(625, 294)" opacity="0.72">
+    <circle r="52" fill="none" stroke="#94a3b8" stroke-dasharray="5 5" stroke-opacity="0.32" stroke-width="1.2" />
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#0f2238" stroke="#64748b" stroke-width="1.6" />
+    <polygon points="20,0 35,-10 35,10" fill="#0f2238" stroke="#64748b" stroke-width="1.2" />
+    <path d="M-12,-9 Q-26,-26 -34,-11" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+    <circle cx="-34" cy="-10" r="4.5" fill="#38bdf8" filter="url(#glow)" />
+  </g>
+
+  <!-- Bathyscaphe Headlight Beam -->
+  <polygon points="434,214 780,108 780,320 434,234" fill="url(#beamGrad)" />
+
+  <!-- Ballast Exhaled Bubbles Trail -->
+  <g fill="none" stroke="#bae6fd" stroke-width="1.4">
+    <circle cx="305" cy="204" r="5" opacity="0.7" />
+    <circle cx="282" cy="192" r="3.5" opacity="0.58" />
+    <circle cx="264" cy="176" r="6" opacity="0.45" />
+    <circle cx="238" cy="164" r="3.2" opacity="0.38" />
+    <circle cx="215" cy="150" r="4.5" opacity="0.28" />
+  </g>
+
+  <!-- Hero Bathyscaphe (DSV PELAGIC-1) -->
+  <g transform="translate(382, 224) rotate(-5)">
+    <!-- Stern propeller -->
+    <line x1="-60" y1="-15" x2="-60" y2="15" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round" />
+    <rect x="-56" y="-5" width="12" height="10" rx="3" fill="#1e293b" />
+
+    <!-- Main Titanium Hull -->
+    <ellipse cx="0" cy="0" rx="54" ry="30" fill="#11243b" stroke="#2dd4bf" stroke-width="3.2" filter="url(#glow)" />
+    <ellipse cx="-6" cy="4" rx="36" ry="18" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.2" />
+
+    <!-- Dorsal Ballast Trim Tank (Breath Gauge) -->
+    <rect x="-24" y="-42" width="44" height="15" rx="6" fill="#071324" stroke="#38bdf8" stroke-width="2" />
+    <rect x="-20" y="-38" width="30" height="7" rx="3" fill="#5ef2ff" filter="url(#glow)" />
+
+    <!-- Acrylic Bow Observation Dome -->
+    <path d="M28,-19 A20,20 0 0,1 28,19 Z" fill="url(#domeGrad)" />
+    <path d="M32,-12 A12,12 0 0,1 38,-2" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Heartbeat Silent-Running LED -->
+    <circle cx="-10" cy="4" r="6" fill="#2dd4bf" filter="url(#glow)" />
+    <circle cx="-10" cy="4" r="2.5" fill="#ccfbf1" />
+  </g>
+
+  <!-- Bottom Live Physiological Waveforms (Breath + Arterial Pulse) -->
+  <path d="M24,394 Q74,368 124,394 T224,394 T324,394 T424,394 T524,394 T624,394 T724,394 T824,394 T976,394"
+        fill="none" stroke="url(#breathLine)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M24,404 L130,404 L142,384 L152,410 L162,396 L174,404 L270,404 L282,382 L292,410 L302,395 L314,404 L410,404 L422,384 L432,410 L442,396 L454,404 L550,404 L562,382 L572,410 L582,396 L594,404 L690,404 L702,384 L712,410 L722,396 L734,404 L830,404 L842,384 L852,410 L862,396 L874,404 L976,404"
+        fill="none" stroke="url(#pulseLine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Crisp Hero Typography (Upper-Left) -->
+  <g transform="translate(46, 56)">
+    <rect x="0" y="-14" width="318" height="24" rx="12" fill="#0b243f" fill-opacity="0.88" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1" />
+    <text x="14" y="2" fill="#5eead4" font-size="11" font-weight="700" font-family="ui-monospace, SFMono-Regular, monospace" letter-spacing="1.6">PRESAGE SMARTSPECTRA SDK · ROUND TWO</text>
+
+    <text x="0" y="64" fill="#f8fafc" font-size="60" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" letter-spacing="11" filter="url(#glow)">PELAGIC</text>
+    <text x="2" y="92" fill="#bae6fd" font-size="15.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" letter-spacing="1.2">Pilot the Abyss With Your Breath, Heartbeat &amp; Blink</text>
+
+    <!-- 5-Signal Micro-Pills -->
+    <g transform="translate(0, 114)" font-size="10.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, monospace">
+      <rect x="0" y="0" width="94" height="22" rx="6" fill="#081a30" stroke="#38bdf8" stroke-opacity="0.45" />
+      <text x="47" y="15" text-anchor="middle" fill="#e0f2fe">BREATH BALLAST</text>
+
+      <rect x="102" y="0" width="96" height="22" rx="6" fill="#081a30" stroke="#2dd4bf" stroke-opacity="0.45" />
+      <text x="150" y="15" text-anchor="middle" fill="#ccfbf1">PULSE STEALTH</text>
+
+      <rect x="206" y="0" width="84" height="22" rx="6" fill="#081a30" stroke="#67e8f9" stroke-opacity="0.45" />
+      <text x="248" y="15" text-anchor="middle" fill="#cffafe">BLINK SONAR</text>
+    </g>
+  </g>
+</svg>
