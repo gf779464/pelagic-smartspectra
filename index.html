@@ -102,9 +102,14 @@
               </label>
 
               <div class="api-key-row">
-                <label for="input-api-key">Presage SmartSpectra API Key <small>(for Live Camera Mode in Electron)</small></label>
+                <label for="input-api-key">Presage SmartSpectra API Key <small>(for Live Webcam or Video File Mode in Electron)</small></label>
                 <input type="password" id="input-api-key" placeholder="Paste API key from physiology.presagetech.com (kept in RAM only)" autocomplete="off" />
                 <div class="native-hint" id="native-runtime-hint">Checking native SDK runtime...</div>
+              </div>
+
+              <div class="api-key-row" style="margin-top:8px;">
+                <label for="input-video-file">Optional: Local Face Video File <small>(no webcam? feed any .mp4/.mov directly into real SmartSpectra SDK)</small></label>
+                <input type="file" id="input-video-file" accept="video/mp4,video/quicktime,video/webm,video/*" />
               </div>
             </div>
 

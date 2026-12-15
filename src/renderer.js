@@ -37,6 +37,7 @@ const els = {
   chkConsent: $('chk-consent'),
   chkTelemetry: $('chk-telemetry'),
   inputApiKey: $('input-api-key'),
+  inputVideoFile: $('input-video-file'),
   nativeHint: $('native-runtime-hint'),
   btnLaunchLive: $('btn-launch-live'),
   btnLaunchSim: $('btn-launch-sim'),
@@ -100,6 +101,7 @@ let lastFrameMs = performance.now();
 let lastSimEmitMs = 0;
 let lastHudMs = 0;
 let latestKeepsakeSvg = '';
+let activeVideoObjectUrl = null;
 
 const engine = new PelagicEngine({
   width: els.canvas.width,
@@ -249,14 +251,36 @@ async function launchLiveDive() {
   renderSpeciesJournal();
 
   try {
+    let customStream = null;
+    const pickedFile = els.inputVideoFile && els.inputVideoFile.files && els.inputVideoFile.files[0];
+    if (pickedFile) {
+      if (activeVideoObjectUrl) URL.revokeObjectURL(activeVideoObjectUrl);
+      activeVideoObjectUrl = URL.createObjectURL(pickedFile);
+      els.cameraPreview.srcObject = null;
+      els.cameraPreview.src = activeVideoObjectUrl;
+      els.cameraPreview.loop = true;
+      els.cameraPreview.muted = true;
+      await els.cameraPreview.play();
+      els.cameraPlaceholder.style.display = 'none';
+      const captureFn = els.cameraPreview.captureStream || els.cameraPreview.mozCaptureStream;
+      if (!captureFn) {
+        throw new Error('Video captureStream() is not supported in this runtime.');
+      }
+      customStream = captureFn.call(els.cameraPreview, 30);
+    }
+
     await bridge.start({
       apiKey,
       enableTelemetry: els.chkTelemetry.checked,
       includeCardio: true,
       includeFace: true,
+      mediaStream: customStream,
     });
     runningMode = 'live';
     updateModeChrome('live');
+    if (pickedFile) {
+      els.badgeFeedType.textContent = 'LIVE SDK · VIDEO';
+    }
     els.overlayConsent.hidden = true;
     els.overlayComplete.hidden = true;
     els.btnSkipCal.hidden = false;
@@ -292,7 +316,14 @@ function launchSimulationDive() {
 
 async function stopAndRelease(purgeAll = false) {
   await bridge.stop();
+  els.cameraPreview.pause();
   els.cameraPreview.srcObject = null;
+  els.cameraPreview.removeAttribute('src');
+  els.cameraPreview.load();
+  if (activeVideoObjectUrl) {
+    URL.revokeObjectURL(activeVideoObjectUrl);
+    activeVideoObjectUrl = null;
+  }
   runningMode = 'idle';
   updateModeChrome('idle');
   els.pillSdk.textContent = 'SDK: Idle';

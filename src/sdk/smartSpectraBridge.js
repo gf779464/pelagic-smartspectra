@@ -57,12 +57,20 @@ class SmartSpectraBridge {
   /**
    * Start a live SmartSpectra measurement session.
    * Caller MUST verify explicit user consent before invoking this method.
+   * Optionally accepts `mediaStream` (e.g., from a local video file's captureStream()
+   * on desktop workstations without a built-in webcam) via `sdk.useMediaStream()`.
    */
-  async start({ apiKey, enableTelemetry = false, includeCardio = true, includeFace = true }) {
+  async start({
+    apiKey,
+    enableTelemetry = false,
+    includeCardio = true,
+    includeFace = true,
+    mediaStream = null,
+  }) {
     if (!SmartSpectraBridge.isNativeAvailable()) {
       throw new Error(
         'Native SmartSpectra bridge is only available inside the Electron desktop app. ' +
-        'Run `npm start` for live webcam sensing, or use Simulation Mode in your browser.'
+        'Run `npm start` for live sensing, or use Simulation Mode in your browser.'
       );
     }
 
@@ -86,6 +94,11 @@ class SmartSpectraBridge {
       enableAccumulatedOutput: false,
       enableTelemetry: Boolean(enableTelemetry),
     });
+
+    if (mediaStream) {
+      this.sdk.useMediaStream(mediaStream);
+      this.activeStream = mediaStream;
+    }
 
     this.sdk.on('processingStatus', (status) => {
       const label = STATUS_NAMES[status] || `Status(${status})`;
