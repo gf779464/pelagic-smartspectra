@@ -113,7 +113,7 @@ class SmartSpectraBridge {
     this.sdk.on('metrics', (buf, timestampUs) => {
       try {
         const decoded = decodeMetrics(buf);
-        if (decoded && !Buffer.isBuffer(decoded)) {
+        if (decoded && !(decoded instanceof Uint8Array)) {
           this.callbacks.onMetrics(decoded, timestampUs);
         }
       } catch (err) {
