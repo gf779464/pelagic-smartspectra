@@ -5,9 +5,9 @@
  * Usage:
  *   SMARTSPECTRA_API_KEY=your_key npm run verify:headless -- /path/to/face_video.mp4
  *
- * Runs the real native `@smartspectra/node-sdk` with `enableTelemetry: false`,
- * feeds every decoded protobuf packet into PELAGIC's `SignalEngine` + `PelagicEngine`,
- * and prints a summary of real extracted signals.
+ * Runs the real native `@smartspectra/node-sdk` at real-time 30 fps (`interframeDelayMs: 33`)
+ * with `enableTelemetry: false`, feeds every decoded protobuf packet into PELAGIC's
+ * `SignalEngine` + `PelagicEngine`, and prints a summary of real extracted signals.
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -15,6 +15,7 @@ import fs from 'node:fs';
 const require = createRequire(import.meta.url);
 const {
   SmartSpectraSDK,
+  ProcessingStatus,
   breathingMetrics,
   cardioMetrics,
   faceMetrics,
@@ -37,18 +38,43 @@ if (!apiKey) {
 
 const signalEngine = new SignalEngine();
 signalEngine.setMode('live');
-signalEngine.skipCalibration(70, 12);
+signalEngine.skipCalibration(72, 11);
 
 const game = new PelagicEngine();
 game.startDive();
 
 let packets = 0;
+let finished = false;
 
 const sdk = new SmartSpectraSDK({
   apiKey,
   requestedMetrics: [...breathingMetrics, ...cardioMetrics, ...faceMetrics],
   enableAccumulatedOutput: false,
   enableTelemetry: false,
+});
+
+async function finish() {
+  if (finished) return;
+  finished = true;
+  try { await sdk.stopAsync(); } catch (_) { try { sdk.stop(); } catch (_) {} }
+  try { await sdk.destroy(); } catch (_) {}
+  console.log('[verify:headless] Completed!', {
+    packets,
+    breathingRate: signalEngine.state.breathing.rate,
+    pulseRate: signalEngine.state.cardio.pulseRate,
+    pulseConfidence: signalEngine.state.cardio.confidence,
+    stealthPct: game.stats.silentRunningPct,
+    sonarPings: game.stats.pingsFired,
+    commsPauses: game.stats.commsPauses,
+    depthM: game.getCurrentDepthM(),
+  });
+  process.exit(0);
+}
+
+sdk.on('processingStatus', (status) => {
+  if (status === ProcessingStatus.kIdle && packets > 0) {
+    finish();
+  }
 });
 
 sdk.on('metrics', (buf, timestampUs) => {
@@ -66,17 +92,7 @@ sdk.on('error', (code, msg) => {
 });
 
 console.log(`[verify:headless] Running native SmartSpectra SDK on ${videoPath} (telemetry OFF)...`);
-sdk.useFile(videoPath);
-await sdk.start();
-await sdk.waitUntilComplete(60000);
-await sdk.stop();
-await sdk.destroy();
+sdk.useFile(videoPath, { interframeDelayMs: 33 });
+sdk.start();
 
-console.log('[verify:headless] Completed!', {
-  packets,
-  breathingRate: signalEngine.state.breathing.rate,
-  pulseRate: signalEngine.state.cardio.pulseRate,
-  stealthPct: game.stats.silentRunningPct,
-  sonarPings: game.stats.pingsFired,
-  depthM: game.getCurrentDepthM(),
-});
+setTimeout(() => finish(), 65000);

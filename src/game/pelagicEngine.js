@@ -18,8 +18,8 @@ const SPECIES_CATALOG = [
     latin: 'Myctophum punctatum',
     zone: 0,
     depthM: 480,
-    x: 920,
-    yFrac: 0.42,
+    x: 760,
+    yFrac: 0.44,
     color: '#5ef2ff',
     accent: '#a7ffeb',
     shape: 'shoal',
@@ -31,8 +31,8 @@ const SPECIES_CATALOG = [
     latin: 'Beroe abyssicola',
     zone: 0,
     depthM: 940,
-    x: 1840,
-    yFrac: 0.62,
+    x: 1520,
+    yFrac: 0.56,
     color: '#c084fc',
     accent: '#67e8f9',
     shape: 'jelly',
@@ -44,8 +44,8 @@ const SPECIES_CATALOG = [
     latin: 'Allonautilus thermis',
     zone: 1,
     depthM: 1580,
-    x: 2820,
-    yFrac: 0.36,
+    x: 2300,
+    yFrac: 0.42,
     color: '#fbbf24',
     accent: '#fb7185',
     shape: 'nautilus',
@@ -57,8 +57,8 @@ const SPECIES_CATALOG = [
     latin: 'Vitreledonella richardi',
     zone: 1,
     depthM: 2260,
-    x: 3820,
-    yFrac: 0.66,
+    x: 3100,
+    yFrac: 0.58,
     color: '#38bdf8',
     accent: '#e0f2fe',
     shape: 'octopus',
@@ -70,8 +70,8 @@ const SPECIES_CATALOG = [
     latin: 'Vampyroteuthis infernalis',
     zone: 2,
     depthM: 3120,
-    x: 4860,
-    yFrac: 0.45,
+    x: 3920,
+    yFrac: 0.46,
     color: '#f472b6',
     accent: '#67e8f9',
     shape: 'squid',
@@ -83,7 +83,7 @@ const SPECIES_CATALOG = [
     latin: 'Clione hadalis',
     zone: 2,
     depthM: 3780,
-    x: 5860,
+    x: 4680,
     yFrac: 0.50,
     color: '#6ee7b7',
     accent: '#fef08a',
@@ -137,7 +137,7 @@ class PelagicEngine {
   constructor(options = {}) {
     this.width = options.width || 1120;
     this.height = options.height || 640;
-    this.expeditionLength = 6500; // world pixels from start to Hadal Sanctuary arch
+    this.expeditionLength = 5150; // ~55s brisk dive from Twilight Shelf to Hadal Sanctuary arch
     this.onEvent = options.onEvent || (() => {});
     this.reset('expedition');
   }
@@ -188,18 +188,18 @@ class PelagicEngine {
 
     // Acoustic hydrophone sentinels (react ONLY to loud pulse signatures!)
     this.sentinels = [
-      { id: 's1', x: 1380, yFrac: 0.52, patrolAmp: 75, speed: 0.9, radius: 130, alert: 0, phase: 0.4 },
-      { id: 's2', x: 2360, yFrac: 0.44, patrolAmp: 95, speed: 1.15, radius: 145, alert: 0, phase: 1.7 },
-      { id: 's3', x: 3340, yFrac: 0.58, patrolAmp: 90, speed: 1.2, radius: 150, alert: 0, phase: 2.9 },
-      { id: 's4', x: 4380, yFrac: 0.46, patrolAmp: 105, speed: 1.3, radius: 155, alert: 0, phase: 0.9 },
-      { id: 's5', x: 5360, yFrac: 0.54, patrolAmp: 110, speed: 1.35, radius: 160, alert: 0, phase: 4.1 },
+      { id: 's1', x: 1120, yFrac: 0.52, patrolAmp: 75, speed: 0.9, radius: 130, alert: 0, phase: 0.4 },
+      { id: 's2', x: 1920, yFrac: 0.44, patrolAmp: 95, speed: 1.15, radius: 145, alert: 0, phase: 1.7 },
+      { id: 's3', x: 2720, yFrac: 0.58, patrolAmp: 90, speed: 1.2, radius: 150, alert: 0, phase: 2.9 },
+      { id: 's4', x: 3520, yFrac: 0.46, patrolAmp: 105, speed: 1.3, radius: 155, alert: 0, phase: 0.9 },
+      { id: 's5', x: 4320, yFrac: 0.54, patrolAmp: 110, speed: 1.35, radius: 160, alert: 0, phase: 4.1 },
     ];
 
     // Hydrothermal updraft vents in Zone 1 & 2
     this.vents = [
-      { x: 2620, width: 110, strength: 68 },
-      { x: 3560, width: 120, strength: 74 },
-      { x: 4680, width: 115, strength: 64 },
+      { x: 2140, width: 110, strength: 68 },
+      { x: 2920, width: 120, strength: 74 },
+      { x: 3740, width: 115, strength: 64 },
     ];
 
     // Active expanding Echo-Sonar rings
